@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Data and models (large; do not commit)
+data/raw/
+data/processed/
+data/cache/
+models/*.pt
+models/*.onnx
+models/*.tflite
+models/*.ncnn/
+runs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Notebook checkpoints
+.ipynb_checkpoints/
