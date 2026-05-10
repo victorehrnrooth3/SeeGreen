@@ -1,0 +1,136 @@
+# SeeGreen Stage 1 dataset merge config.
+#
+# This file is the single source of truth for both `tools/fetch_datasets.py`
+# (downloads from Roboflow) and `tools/merge_datasets.py` (combines into one
+# YOLO dataset). After you fork a dataset on Roboflow Universe:
+#
+#   1. Uncomment the matching `sources:` entry below (or add a new one).
+#   2. Edit the `roboflow:` block to point at YOUR forked workspace +
+#      project + version (the one you generated in your Roboflow workspace).
+#   3. Edit `class_map:` to reflect the dataset's ACTUAL raw class names
+#      (look at <path>/data.yaml after fetching, or the Roboflow page).
+#   4. Run `python tools/fetch_datasets.py` then `python tools/merge_datasets.py`.
+#
+# Rules:
+# - Anything not listed in `class_map` is dropped (this is how you filter
+#   noise classes like `human` or `pet_carrier`).
+# - You CAN map several raw classes to the same target.
+# - You CANNOT map one raw class to several targets.
+# - Source `path` must match where fetch_datasets.py downloaded it.
+
+output_root: data/processed/seegreen_v1
+
+target_classes:
+  - insect
+  - spider
+  - bird
+  - mammal
+  - reptile_amphibian
+  - flower
+  - leaf
+  - fruit_or_seed
+  - mushroom
+  - bark
+
+sources: []
+
+# ---------------------------------------------------------------------------
+# Below are STARTER ENTRIES based on `data/FIRST_PASS_SOURCES.md`. They are
+# commented out because every one of them needs you to:
+#   (a) fork the dataset into your own workspace,
+#   (b) replace `workspace:` with your own workspace slug,
+#   (c) confirm the version number in YOUR workspace (forks usually start at v1),
+#   (d) sanity-check the raw class names against the actual data.yaml.
+# Uncomment a block by removing the leading `#` from `- name:` and following
+# lines, and move it under `sources:` above.
+# ---------------------------------------------------------------------------
+
+# - name: insects_rf100
+#   path: data/raw/insects_rf100
+#   roboflow:
+#     workspace: <your-workspace-slug>          # the workspace you forked into
+#     project: insects-mytwu                    # original slug; usually preserved on fork
+#     version: 1                                # version in YOUR fork
+#     format: yolov8
+#   class_map:
+#     army worm: insect
+#     legume blister beetle: insect
+#     red spider: insect                        # NB: this is a crop pest mite, not an arachnid -> insect
+#     rice gall midge: insect
+#     rice leaf roller: insect
+#     rice leafhopper: insect
+#     rice water weevil: insect
+#     wheat phloeothrips: insect
+#     white backed plant hopper: insect
+#     yellow rice borer: insect
+#
+# - name: birds_cub200
+#   path: data/raw/birds_cub200
+#   roboflow:
+#     workspace: <your-workspace-slug>
+#     project: cub-200-birds
+#     version: 1
+#     format: yolov8
+#   class_map:
+#     # Map ALL of CUB's species classes to `bird`. Fill in the real names
+#     # after fetching by reading data/raw/birds_cub200/data.yaml.
+#     # Example partial mapping:
+#     American Pipit: bird
+#     American Redstart: bird
+#     # ... add the rest after fetch.
+#
+# - name: mammals_trailcam
+#   path: data/raw/mammals_trailcam
+#   roboflow:
+#     workspace: <your-workspace-slug>
+#     project: my-game-pics
+#     version: 1
+#     format: yolov8
+#   class_map:
+#     Coyote: mammal
+#     Deer: mammal
+#     Hog: mammal
+#     Rabbit: mammal
+#     Raccoon: mammal
+#
+# - name: leaf_oak
+#   path: data/raw/leaf_oak
+#   roboflow:
+#     workspace: <your-workspace-slug>
+#     project: oak-leaf
+#     version: 1
+#     format: yolov8
+#   class_map:
+#     # Fill in after fetch — likely a single 'leaf' or 'oak_leaf' class.
+#     leaf: leaf
+#
+# - name: berries_ohmy
+#   path: data/raw/berries_ohmy
+#   roboflow:
+#     workspace: <your-workspace-slug>
+#     project: oh-my-berries-2
+#     version: 1
+#     format: yolov8
+#   class_map:
+#     Blackberry: fruit_or_seed
+#     Blueberry: fruit_or_seed
+#     Raspberry: fruit_or_seed
+#     Strawberry: fruit_or_seed
+#     # 'Others' is intentionally dropped — too vague.
+#
+# - name: mushrooms_thy99
+#   path: data/raw/mushrooms_thy99
+#   roboflow:
+#     workspace: <your-workspace-slug>
+#     project: mushrooms_detection-thy99
+#     version: 1
+#     format: yolov8
+#   class_map:
+#     # ~46 species in the source. After fetching, open
+#     # data/raw/mushrooms_thy99/data.yaml and map every species name to 'mushroom'.
+#     # Sketch:
+#     Agaricus sylvicola: mushroom
+#     Boletus aereus: mushroom
+#     Hydnum repandum: mushroom
+#     Morchella conica: mushroom
+#     # ... add the rest after fetch.

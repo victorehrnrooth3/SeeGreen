@@ -7,15 +7,25 @@ venv/
 env/
 *.egg-info/
 
-# Data and models (large; do not commit)
-data/raw/
-data/processed/
+# Data (large; do not commit). Use /* + an explicit unignore on .gitkeep so
+# the empty directory structure persists in git for new clones.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
 data/cache/
-models/*.pt
-models/*.onnx
-models/*.tflite
-models/*.ncnn/
 runs/
+
+# Model weights / exports (downloadable; never commit, anywhere in the tree)
+*.pt
+*.onnx
+*.tflite
+*.ncnn/
+
+# Secrets (.env.example is tracked; real .env is not)
+.env
+.env.*
+!.env.example
 
 # IDE
 .vscode/
