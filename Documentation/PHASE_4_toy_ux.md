@@ -10,7 +10,7 @@ This phase is mostly software craft on top of an already-working pipeline. The M
 
 You can hand the Pi to a curious 8-year-old (or yourself, exhausted, after a nature walk) and:
 
-- They see a live camera view with friendly, colourful boxes around things in nature, labelled with coarse class names ("insect", "flower", "bird").
+- They see a live camera view with friendly, colourful boxes around things in nature, labelled with coarse class names ("bug", "flower", "bird").
 - Labels do not flicker. New labels appear only after the box is stable for a moment.
 - They tap any box. A species card slides in showing a hero crop, common name, Latin name, confidence, and one short fact. Optionally the device speaks the species name aloud or generates a short narrative.
 - They tap a back arrow. They are returned to the live view.
@@ -241,8 +241,7 @@ from __future__ import annotations
 
 # Friendly, distinct hues for each coarse class (R, G, B).
 CLASS_COLORS = {
-    "insect":            (255, 159,  64),  # orange
-    "spider":            (231,  76,  60),  # red
+    "bug":               (255, 159,  64),  # orange
     "bird":              (52, 152, 219),   # blue
     "mammal":            (155,  89, 182),  # purple
     "reptile_amphibian": (46, 204, 113),   # green
@@ -255,8 +254,7 @@ CLASS_COLORS = {
 
 # Friendly labels for the live view (we keep coarse names short).
 CLASS_DISPLAY = {
-    "insect":            "insect",
-    "spider":            "spider",
+    "bug":               "bug",
     "bird":              "bird",
     "mammal":            "mammal",
     "reptile_amphibian": "reptile",  # shortened
@@ -542,7 +540,7 @@ from tts import speak                    # type: ignore
 
 
 COARSE_NAMES = [
-    "insect", "spider", "bird", "mammal", "reptile_amphibian",
+    "bug", "bird", "mammal", "reptile_amphibian",
     "flower", "leaf", "fruit_or_seed", "mushroom", "bark",
 ]
 
@@ -823,7 +821,7 @@ Add the polish notes to `data/UX_NOTES.md` so changes are remembered.
 Stretch idea for v1.1, kept here so the main app does not bloat:
 
 - A `mode` button in the corner toggles between **Discover** (default) and **Quest**.
-- In Quest mode, the device picks a random species from the metadata and shows a translucent silhouette / hint at the top: "Find an insect". When the user taps a matching coarse-class box, badge achievement.
+- In Quest mode, the device picks a random species from the metadata and shows a translucent silhouette / hint at the top: "Find a bug". When the user taps a matching coarse-class box, badge achievement.
 - Stores discovered species in `data/journal.json`.
 
 Implementation hooks: a small `Mode` state, an extra header surface in `render_live`, and a `journal.py` module with `discovered_species()` / `record_discovery()`.

@@ -1,5 +1,9 @@
 # SeeGreen Phase 1: First-Pass Source Dataset Candidates
 
+> **HISTORICAL SNAPSHOT — predates the 2026-05-11 taxonomy change.**
+> This file was written against the v0 10-class taxonomy where `insect` and `spider` were separate classes. The current canonical taxonomy is 9 classes with `bug` replacing both — see `data/CLASSES.md` and `CHANGELOG.md` for the rationale.
+> The rows below are preserved unchanged so the prior research trail is intact. For the current shortlist re-evaluated against the 9-class taxonomy, see `data/SECOND_PASS_SOURCES.md`.
+
 > **This is a v1 snapshot, not the canonical truth.**
 > Snapshot date: **2026-05-10**.
 > If a row 404s, looks unfit, or has an unclear license, regenerate fresh candidates with:

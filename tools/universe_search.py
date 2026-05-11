@@ -15,6 +15,12 @@ Examples::
     python tools/universe_search.py --query "insect detection images>500" --top 15
     python tools/universe_search.py --query "mushroom yolov8" --top 10 --json out.json
 
+Note: the SeeGreen coarse class ``bug`` is the union of insects and arachnids.
+Roboflow Universe's own catalogue still tags datasets as ``insect`` or
+``spider`` separately, so when sourcing candidates for ``bug`` run **both**
+queries (``"insect detection"`` and ``"spider detection"``) and union the
+results in your shortlist.
+
 Requires ``ROBOFLOW_API_KEY`` in ``.env``.
 """
 

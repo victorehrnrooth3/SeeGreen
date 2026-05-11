@@ -162,7 +162,7 @@ Within a day of each walk, sit at the laptop and:
    ### Observations
    | time   | scene                                         | I think it is    | device said           | category        |
    |--------|-----------------------------------------------|-------------------|------------------------|-----------------|
-   | 09:42  | bumblebee on white clover                     | Bombus terrestris | insect, then "honey bee" | wrong-species |
+   | 09:42  | bumblebee on white clover                     | Bombus terrestris | bug, then "honey bee" | wrong-species |
    | 09:51  | thrush in oak canopy, mid-distance            | song thrush       | no detection           | miss            |
    | 10:03  | red admiral butterfly, sunny                  | Vanessa atalanta  | correct                | ok              |
    | ...    |                                               |                   |                        |                 |

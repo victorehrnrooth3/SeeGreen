@@ -26,8 +26,7 @@ The discipline that matters: **one change per run, never two.** If you change tw
 
 | Class | Precision | Recall | mAP50 | Image count (train) |
 |---|---|---|---|---|
-| insect | | | | |
-| spider | | | | |
+| bug | | | | |
 | bird | | | | |
 | mammal | | | | |
 | reptile_amphibian | | | | |

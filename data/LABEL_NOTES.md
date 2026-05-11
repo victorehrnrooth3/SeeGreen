@@ -4,7 +4,7 @@ Append to this file while running `tools/view_dataset.py`. The goal is to catch 
 
 ## How to use
 
-1. Run `python tools/view_dataset.py --cls <class_name>` for each of the 10 classes.
+1. Run `python tools/view_dataset.py --cls <class_name>` for each of the 9 classes.
 2. Eyeball ~50 random images per class.
 3. For each problem you see, append a row in the relevant section below.
 4. If a single source is responsible for >20% wrong labels, comment it out of `tools/merge_config.yaml` and re-run the merge.
@@ -19,12 +19,7 @@ What to look for:
 
 ---
 
-## insect
-
-| Source dataset | Image stem | Symptom | Severity |
-|---|---|---|---|
-
-## spider
+## bug
 
 | Source dataset | Image stem | Symptom | Severity |
 |---|---|---|---|

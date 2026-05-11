@@ -100,8 +100,7 @@ The default region is Northern Europe deciduous / mixed forest (per the overall 
 
 | Coarse class | Suggested species count |
 |---|---|
-| insect | 20 |
-| spider | 5 |
+| bug (insects + arachnids) | 25 |
 | bird | 20 |
 | mammal | 5 |
 | reptile_amphibian | 3 |
@@ -119,84 +118,84 @@ Create `data/species_list.yaml`:
 # Region: Northern Europe deciduous forest, default v1.
 
 species:
-  # ============== INSECTS ==============
+  # ============== BUGS: insects ==============
   - latin: Bombus terrestris
     common: Buff-tailed bumblebee
-    coarse: insect
+    coarse: bug
   - latin: Apis mellifera
     common: Western honey bee
-    coarse: insect
+    coarse: bug
   - latin: Vanessa atalanta
     common: Red admiral butterfly
-    coarse: insect
+    coarse: bug
   - latin: Pieris rapae
     common: Small white butterfly
-    coarse: insect
+    coarse: bug
   - latin: Aglais io
     common: European peacock butterfly
-    coarse: insect
+    coarse: bug
   - latin: Coccinella septempunctata
     common: Seven-spot ladybird
-    coarse: insect
+    coarse: bug
   - latin: Rhagonycha fulva
     common: Common red soldier beetle
-    coarse: insect
+    coarse: bug
   - latin: Episyrphus balteatus
     common: Marmalade hoverfly
-    coarse: insect
+    coarse: bug
   - latin: Vespula vulgaris
     common: Common wasp
-    coarse: insect
+    coarse: bug
   - latin: Anax imperator
     common: Emperor dragonfly
-    coarse: insect
+    coarse: bug
   - latin: Chorthippus brunneus
     common: Common field grasshopper
-    coarse: insect
+    coarse: bug
   - latin: Forficula auricularia
     common: Common earwig
-    coarse: insect
+    coarse: bug
   - latin: Formica rufa
     common: Red wood ant
-    coarse: insect
+    coarse: bug
   - latin: Lasius niger
     common: Black garden ant
-    coarse: insect
+    coarse: bug
   - latin: Pyrrhocoris apterus
     common: Firebug
-    coarse: insect
+    coarse: bug
   - latin: Gerris lacustris
     common: Common pond skater
-    coarse: insect
+    coarse: bug
   - latin: Mantis religiosa
     common: European mantis
-    coarse: insect
+    coarse: bug
   - latin: Lucanus cervus
     common: European stag beetle
-    coarse: insect
+    coarse: bug
   - latin: Geotrupes stercorarius
     common: Dor beetle
-    coarse: insect
+    coarse: bug
   - latin: Ischnura elegans
     common: Blue-tailed damselfly
-    coarse: insect
+    coarse: bug
 
-  # ============== SPIDERS ==============
+  # ============== BUGS: arachnids ==============
   - latin: Araneus diadematus
     common: European garden spider
-    coarse: spider
+    coarse: bug
   - latin: Pisaura mirabilis
     common: Nursery web spider
-    coarse: spider
+    coarse: bug
   - latin: Salticus scenicus
     common: Zebra jumping spider
-    coarse: spider
+    coarse: bug
   - latin: Tegenaria domestica
     common: Common house spider
-    coarse: spider
+    coarse: bug
   - latin: Misumena vatia
     common: Goldenrod crab spider
-    coarse: spider
+    coarse: bug
 
   # ============== BIRDS ==============
   - latin: Erithacus rubecula

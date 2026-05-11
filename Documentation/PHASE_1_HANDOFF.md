@@ -36,7 +36,7 @@ This step belongs **before** dataset download because the data is going to be 10
 
 - Open `data/FIRST_PASS_SOURCES.md` and read the candidate table.
 - For each row that looks plausible, open the Universe URL, click *Fork Dataset* into your workspace, then *Versions* -> generate a version (default augmentations are fine; we add ours during training).
-- If the candidate list is stale or thin (likely for `spider`, `bark`, `reptile_amphibian`), regenerate live candidates with:
+- If the candidate list is stale or thin (likely for `bark` and `reptile_amphibian`), regenerate live candidates with:
   ```powershell
   python tools/universe_search.py --query "mushroom detection images>500" --top 15
   ```
@@ -52,7 +52,7 @@ This step belongs **before** dataset download because the data is going to be 10
   - `roboflow.workspace`: your workspace slug.
   - `roboflow.project`: usually preserved from the fork; check the URL of your forked project.
   - `roboflow.version`: the version number in *your* fork (forks usually start at v1).
-  - `class_map`: map every raw class name in that dataset to one of the 10 target classes — or omit it (omitted = dropped). Read the dataset's `data.yaml` after fetch if you're unsure of the raw class names.
+  - `class_map`: map every raw class name in that dataset to one of the 9 target classes — or omit it (omitted = dropped). Read the dataset's `data.yaml` after fetch if you're unsure of the raw class names.
 - Refer back to `data/CLASS_INTENT.md` for the in-scope/out-of-scope rules.
 
 **Keywords to look up:** YAML syntax (anchors, sequences, mappings), label taxonomy collapse, ontology mismatch, "mapping ambiguity" (one raw class that legitimately fits two targets — when in doubt, drop it).
@@ -75,7 +75,7 @@ The merge script will print per-class box counts and warn you about classes with
 ## Step 6 — Manual label spot-check
 
 ```powershell
-python tools/view_dataset.py --cls insect --limit 50
+python tools/view_dataset.py --cls bug --limit 50
 python tools/view_dataset.py --cls flower --limit 50
 # ...one run per class
 ```
@@ -190,7 +190,7 @@ Phase 1 is done when:
 - [ ] `data/processed/seegreen_v1/` exists with non-empty `train/` and `valid/` and a `data.yaml`.
 - [ ] Per-class image counts not catastrophically imbalanced (worst class >= 10% of best, or written down why not).
 - [ ] A training run produces `models/seegreen_detector_v1.pt`.
-- [ ] mAP50 >= 0.55, per-class recall >= 0.40 for >= 8 of 10 classes.
+- [ ] mAP50 >= 0.55, per-class recall >= 0.40 for >= 7 of 9 classes.
 - [ ] `data/ERROR_TRIAGE.md` documents the top 3 weakest classes with hypotheses.
 - [ ] `src/webcam_seegreen.py` runs and visibly works on at least 5 informal test images.
 - [ ] `models/MODELS.md` updated.
@@ -202,7 +202,7 @@ Phase 1 is done when:
 
 - **Forking datasets in Roboflow** — gated behind their UI; can only happen in your workspace.
 - **Eyeballing dataset quality and spot-checking labels** — the muscle Phase 1 is *meant* to train you in.
-- **Taxonomic judgment calls** ("is this caterpillar `insect` or excluded?") — yours.
+- **Taxonomic judgment calls** ("is this caterpillar `bug` or excluded?") — yours.
 - **Running training** — no GPU on this machine.
 - **Reading the confusion matrix and forming hypotheses** — the single most transferable ML skill in the project per the overall plan; automating it would be doing you a disservice.
 

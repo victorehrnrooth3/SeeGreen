@@ -21,8 +21,7 @@
 output_root: data/processed/seegreen_v1
 
 target_classes:
-  - insect
-  - spider
+  - bug
   - bird
   - mammal
   - reptile_amphibian
@@ -53,16 +52,20 @@ sources: []
 #     version: 1                                # version in YOUR fork
 #     format: yolov8
 #   class_map:
-#     army worm: insect
-#     legume blister beetle: insect
-#     red spider: insect                        # NB: this is a crop pest mite, not an arachnid -> insect
-#     rice gall midge: insect
-#     rice leaf roller: insect
-#     rice leafhopper: insect
-#     rice water weevil: insect
-#     wheat phloeothrips: insect
-#     white backed plant hopper: insect
-#     yellow rice borer: insect
+#     # All raw classes here are arthropods (insects + one mite), so they all
+#     # collapse to the single coarse class `bug`. `red spider` is a crop pest
+#     # mite (arachnid); under the merged taxonomy this is no longer a special
+#     # case — it maps to `bug` like everything else here.
+#     army worm: bug
+#     legume blister beetle: bug
+#     red spider: bug
+#     rice gall midge: bug
+#     rice leaf roller: bug
+#     rice leafhopper: bug
+#     rice water weevil: bug
+#     wheat phloeothrips: bug
+#     white backed plant hopper: bug
+#     yellow rice borer: bug
 #
 # - name: birds_cub200
 #   path: data/raw/birds_cub200

@@ -1,6 +1,6 @@
 # Phase 1: Stage 1 Coarse Detector
 
-> **Goal:** Train a YOLOv8-nano-class detector that recognises the 10 coarse SeeGreen classes well enough to drive a live viewfinder.
+> **Goal:** Train a YOLOv8-nano-class detector that recognises the 9 coarse SeeGreen classes well enough to drive a live viewfinder.
 
 This is the largest and most important phase. Phase 1 is where the project earns its educational keep. The vibe-codeable share is roughly 40%; the remaining 60% is dataset judgment and failure-mode diagnosis, both of which require you in the loop.
 
@@ -12,8 +12,8 @@ Read this whole doc once before starting. It is sequenced so each section produc
 
 You have a model file `models/seegreen_detector_v1.pt` that, on a held-out validation set, achieves:
 
-- **mAP50 >= 0.55** averaged across the 10 classes,
-- **per-class recall >= 0.40** for at least 8 of the 10 classes (no class is left for dead),
+- **mAP50 >= 0.55** averaged across the 9 classes,
+- **per-class recall >= 0.40** for at least 7 of the 9 classes (no class is left for dead),
 
 and that, on at least one informal "real walk" test (point your laptop webcam at 10-20 nature scenes from your phone or step outside), produces visibly correct boxes more often than not.
 
@@ -109,24 +109,23 @@ data/raw/<source_name>/  ──┘                                  │
 
 ### Step 1.1: Define the class taxonomy
 
-Open `data/CLASSES.md` (create the file) and write down your final coarse class list. The recommended starting set is exactly 10 classes:
+Open `data/CLASSES.md` (create the file) and write down your final coarse class list. The recommended starting set is exactly 9 classes:
 
 ```
-0. insect              # all six-legged arthropods, including winged
-1. spider              # arachnids; clearly separated from insects
-2. bird                # any avian
-3. mammal              # any non-avian non-reptile vertebrate (excl. humans)
-4. reptile_amphibian   # snakes, lizards, frogs, toads, salamanders
-5. flower              # blooms, anything visually flowery
-6. leaf                # any single recognisable leaf (not a whole tree)
-7. fruit_or_seed       # berries, acorns, seeds, cones
-8. mushroom            # fungi visible above ground
-9. bark                # tree bark close-up texture
+0. bug                 # all arthropods: insects (six-legged) + arachnids (eight-legged)
+1. bird                # any avian
+2. mammal              # any non-avian non-reptile vertebrate (excl. humans)
+3. reptile_amphibian   # snakes, lizards, frogs, toads, salamanders
+4. flower              # blooms, anything visually flowery
+5. leaf                # any single recognisable leaf (not a whole tree)
+6. fruit_or_seed       # berries, acorns, seeds, cones
+7. mushroom            # fungi visible above ground
+8. bark                # tree bark close-up texture
 ```
 
 Write a one-line *intent* under each class, including what is OUT of scope, e.g.:
 
-> `insect`: any clearly visible six-legged arthropod. Caterpillars are IN. Spiders are OUT (separate class). Worms are OUT (no class for now).
+> `bug`: any clearly visible six- or eight-legged arthropod. Caterpillars are IN. Spiders and harvestmen are IN (no separate class). Worms are OUT (no class for now). Mites/ticks are OUT (too small).
 
 Also create a `data/CLASS_INTENT.md` (or extend `CLASSES.md`) with explicit out-of-scope notes:
 
@@ -136,7 +135,9 @@ Also create a `data/CLASS_INTENT.md` (or extend `CLASSES.md`) with explicit out-
 
 This file is for you. You will reread it when reconciling labels and again when triaging failures.
 
-> **Why 10 and not 30?** Coarse detection is a much easier learning problem than fine detection. With 10 well-separated classes the model converges in 50-100 epochs on small data. With 30 you need much more data to keep recall up. We will revisit class count after Phase 5 walks.
+> **Why 9 and not 30?** Coarse detection is a much easier learning problem than fine detection. With 9 well-separated classes the model converges in 50-100 epochs on small data. With 30 you need much more data to keep recall up. We will revisit class count after Phase 5 walks.
+>
+> **Why merge `insect` and `spider` into `bug`?** Public datasets do not respect the insect/spider boundary cleanly (e.g. the pinned `roboflow-100/insects-mytwu` dataset literally has a class called `red spider` that is actually a mite). Stage 2 — where species-level distinctions actually matter — does not consult the coarse class. See `CHANGELOG.md` for the full rationale.
 
 ### Step 1.2: Set up Roboflow
 
@@ -178,12 +179,12 @@ pip freeze > requirements.txt
 
 Go to <https://universe.roboflow.com/> and search. For each coarse class you want to populate, search for terms like:
 
-- `insect detection`, `insects yolo`, `bee detection`, `butterfly detection`
+- `insect detection`, `insects yolo`, `bee detection`, `butterfly detection` — all map to `bug`
+- `spider detection`, `arachnid yolo` — also map to `bug` (Universe's own catalogue still tags these separately, but in our taxonomy they collapse)
 - `bird detection`, `garden birds`, `wild birds`
 - `flower detection`, `flower yolo`
 - `mushroom detection`
 - `tree bark detection` (this one is sparse; you may need to settle for less data here)
-- `spider detection`
 - `mammal detection`, `wildlife detection`
 
 For each candidate dataset, eyeball it before forking:
@@ -200,7 +201,7 @@ Aim for **3-6 source datasets** total. Keep notes in `data/SOURCES.md`:
 
 | Roboflow URL | Workspace/project | Version | Classes (raw) | Coarse mapping | Image count | Licence |
 |---|---|---|---|---|---|---|
-| https://universe.roboflow.com/... | foo/insects-x | v3 | bee, butterfly, ... | -> insect | 1240 | CC-BY 4.0 |
+| https://universe.roboflow.com/... | foo/insects-x | v3 | bee, butterfly, ... | -> bug | 1240 | CC-BY 4.0 |
 | ... | ... | ... | ... | ... | ... | ... |
 ```
 
@@ -279,8 +280,7 @@ Create `tools/merge_config.yaml`. For each source dataset, you write a `class_ma
 ```yaml
 output_root: data/processed/seegreen_v1
 target_classes:
-  - insect
-  - spider
+  - bug
   - bird
   - mammal
   - reptile_amphibian
@@ -293,18 +293,18 @@ sources:
   - name: insects_foo
     path: data/raw/insects_foo
     class_map:
-      bee: insect
-      butterfly: insect
-      beetle: insect
-      ant: insect
-      ladybug: insect
-      moth: insect
-      wasp: insect
-      dragonfly: insect
-      fly: insect
-      mosquito: insect
-      grasshopper: insect
-      caterpillar: insect
+      bee: bug
+      butterfly: bug
+      beetle: bug
+      ant: bug
+      ladybug: bug
+      moth: bug
+      wasp: bug
+      dragonfly: bug
+      fly: bug
+      mosquito: bug
+      grasshopper: bug
+      caterpillar: bug
   - name: garden_birds
     path: data/raw/garden_birds
     class_map:
@@ -325,10 +325,10 @@ sources:
   - name: spiders_dataset
     path: data/raw/spiders_dataset
     class_map:
-      spider: spider
-      tarantula: spider
-      jumping_spider: spider
-      garden_spider: spider
+      spider: bug
+      tarantula: bug
+      jumping_spider: bug
+      garden_spider: bug
   - name: mushrooms_dataset
     path: data/raw/mushrooms_dataset
     class_map:
@@ -495,7 +495,7 @@ Run it:
 python tools/merge_datasets.py --config tools/merge_config.yaml
 ```
 
-Read the per-class counts at the bottom of the output. **This is your first real diagnostic moment.** If `bark` has 12 images and `insect` has 9000, you have a class imbalance problem. Note it; we address it after the first training run.
+Read the per-class counts at the bottom of the output. **This is your first real diagnostic moment.** If `bark` has 12 images and `bug` has 9000, you have a class imbalance problem. Note it; we address it after the first training run.
 
 ### Step 1.9: Manual label spot-check
 
@@ -589,7 +589,7 @@ if __name__ == "__main__":
 Run for each class:
 
 ```powershell
-python tools/view_dataset.py --cls insect
+python tools/view_dataset.py --cls bug
 python tools/view_dataset.py --cls flower
 # ...
 ```
@@ -679,7 +679,7 @@ Create `notebooks/error_analysis.ipynb` and walk through:
 
 1. **Per-class precision and recall.** Read `confusion_matrix.png`. Look for: which classes are confused with which? Common patterns:
    - `flower` confused with `leaf`: under-discriminative on plants. Likely needs more flower images with clear flower/leaf separation.
-   - `insect` confused with `spider`: under-represented spider class, or labelling inconsistency.
+   - `bug` confused with `leaf` (or with background): tiny subjects against busy foliage. Likely needs more in-the-wild bug imagery, not the agricultural pest skew of `roboflow-100/insects-mytwu`.
    - `bark` low recall everywhere: too few `bark` examples, or `bark` examples too similar to background.
 2. **Worst predictions.** Run inference on the validation set with low confidence threshold and find images where the model is most wrong:
 
@@ -775,7 +775,7 @@ Models stay out of git per `.gitignore`. Track them via Roboflow versioning, Hug
 - [ ] `data/processed/seegreen_v1/` exists with non-empty `train/` and `valid/` subdirectories and a `data.yaml`.
 - [ ] Per-class image counts are not catastrophically imbalanced (worst class >= 10% of best class, or you have written down why not in `ERROR_TRIAGE.md`).
 - [ ] A training run has completed without errors and produced `models/seegreen_detector_v1.pt`.
-- [ ] mAP50 >= 0.55, per-class recall >= 0.40 for at least 8 of the 10 classes.
+- [ ] mAP50 >= 0.55, per-class recall >= 0.40 for at least 7 of the 9 classes.
 - [ ] `data/ERROR_TRIAGE.md` documents at least the top 3 weakest classes and a hypothesis for each.
 - [ ] `src/webcam_seegreen.py` runs and shows visibly correct boxes on at least 5 informal test images.
 - [ ] `models/MODELS.md` ledger is updated.
@@ -836,7 +836,7 @@ Then copy `runs/detect/train/weights/best.pt` back to your laptop.
 
 ### A class is consistently confused with another
 
-This is informative, not a failure. Common: `flower` <-> `fruit_or_seed`. The fix is typically more diverse training data for both classes, or relabelling the worst confusing examples.
+This is informative, not a failure. Common: `flower` <-> `fruit_or_seed`, or `bug` <-> `leaf` (small dark subjects against busy foliage). The fix is typically more diverse training data for both classes, or relabelling the worst confusing examples.
 
 ---
 

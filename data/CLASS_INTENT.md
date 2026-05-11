@@ -14,15 +14,15 @@ These are never labelled in any class:
 
 ## Class-specific scope notes
 
-### insect
+> Class IDs (0-8) match the order in `data/CLASSES.md`. They are: `bug, bird, mammal, reptile_amphibian, flower, leaf, fruit_or_seed, mushroom, bark`. The previous 10-class taxonomy (with `insect` and `spider` as separate classes) is documented in `CHANGELOG.md` and in the History section of `data/CLASSES.md`.
 
-- IN: bees, butterflies, beetles, ants, ladybugs, moths, wasps, dragonflies, flies, mosquitos, grasshoppers, crickets, caterpillars, true bugs, mantises.
-- OUT: spiders (separate class), worms, slugs, snails, centipedes, millipedes (no class).
+### bug
 
-### spider
-
-- IN: all arachnids, including jumping spiders, garden spiders, harvestmen.
-- OUT: ticks, mites (too small).
+- IN: bees, butterflies, beetles, ants, ladybugs, moths, wasps, dragonflies, damselflies, flies, mosquitos, grasshoppers, crickets, caterpillars, true bugs, mantises, earwigs.
+- IN: all arachnids — jumping spiders, garden spiders, harvestmen (daddy-longlegs).
+- OUT: worms, slugs, snails, centipedes, millipedes (no class for these).
+- OUT: ticks, mites (too small to detect reliably at the resolutions the detector runs at).
+- Note: `bug` is intentionally a broad umbrella. Public datasets do not cleanly distinguish insects from arachnids (e.g. crop-pest datasets label mites as "red spider"), and forcing the split at the coarse layer imports that noise. The species classifier in Phase 2 still distinguishes individual species cleanly.
 
 ### bird
 
@@ -67,7 +67,7 @@ These are never labelled in any class:
 
 ## Why this matters
 
-The quality of the detector depends on how *consistently* you draw these lines. If you label one ambiguous case as `insect` in one image and drop it in another, the model learns nothing about that case. **Be ruthless and consistent.**
+The quality of the detector depends on how *consistently* you draw these lines. If you label one ambiguous case as `bug` in one image and drop it in another, the model learns nothing about that case. **Be ruthless and consistent.**
 
 ## See also
 

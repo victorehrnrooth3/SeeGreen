@@ -29,8 +29,7 @@ PROCESSED_ROOT = ROOT / "data" / "processed" / "_smoke"
 SMOKE_CONFIG = ROOT / "tools" / "_smoke_merge_config.yaml"
 
 CLASSES_TARGET = [
-    "insect",
-    "spider",
+    "bug",
     "bird",
     "mammal",
     "reptile_amphibian",
@@ -95,7 +94,7 @@ def main() -> int:
     if PROCESSED_ROOT.exists():
         shutil.rmtree(PROCESSED_ROOT)
 
-    src_a_root = RAW_ROOT / "src_insect_bird"
+    src_a_root = RAW_ROOT / "src_bug_bird"
     src_b_root = RAW_ROOT / "src_flower_leaf_mushroom"
     make_source(src_a_root, ["bee", "butterfly", "sparrow", "robin"])
     make_source(src_b_root, ["rose", "oak_leaf", "fungus"])
@@ -107,11 +106,11 @@ def main() -> int:
                 "target_classes": CLASSES_TARGET,
                 "sources": [
                     {
-                        "name": "src_insect_bird",
+                        "name": "src_bug_bird",
                         "path": str(src_a_root.relative_to(ROOT)).replace("\\", "/"),
                         "class_map": {
-                            "bee": "insect",
-                            "butterfly": "insect",
+                            "bee": "bug",
+                            "butterfly": "bug",
                             "sparrow": "bird",
                             "robin": "bird",
                         },

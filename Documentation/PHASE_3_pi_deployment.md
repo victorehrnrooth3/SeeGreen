@@ -529,7 +529,7 @@ def draw_boxes(frame: np.ndarray, xyxy: np.ndarray, conf: np.ndarray,
 
 def main() -> None:
     coarse_names = [
-        "insect", "spider", "bird", "mammal", "reptile_amphibian",
+        "bug", "bird", "mammal", "reptile_amphibian",
         "flower", "leaf", "fruit_or_seed", "mushroom", "bark",
     ]
     detector = OnnxYolo(MODELS_DIR / "seegreen_detector_v1.onnx", imgsz=320, conf=0.4)
@@ -676,7 +676,7 @@ class CameraThread(threading.Thread):
 
 def main() -> None:
     coarse_names = [
-        "insect", "spider", "bird", "mammal", "reptile_amphibian",
+        "bug", "bird", "mammal", "reptile_amphibian",
         "flower", "leaf", "fruit_or_seed", "mushroom", "bark",
     ]
     detector = OnnxYolo(MODELS_DIR / "seegreen_detector_v1.onnx", imgsz=320, conf=0.4)

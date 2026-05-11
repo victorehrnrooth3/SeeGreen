@@ -10,8 +10,8 @@ Examples::
     # Spot-check 50 random training images of any class:
     python tools/view_dataset.py --limit 50
 
-    # Spot-check only insects:
-    python tools/view_dataset.py --cls insect --limit 50
+    # Spot-check only bugs:
+    python tools/view_dataset.py --cls bug --limit 50
 
     # Look at the validation set instead:
     python tools/view_dataset.py --split valid --cls flower

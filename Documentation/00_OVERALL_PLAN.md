@@ -58,7 +58,7 @@ This is the central architectural decision. Everything downstream depends on it.
 
 ### Stage 1: Coarse detector (always running on a live stream)
 
-- Roughly **10 coarse classes**: `insect, spider, bird, mammal, reptile_amphibian, flower, leaf, fruit_or_seed, mushroom, bark`.
+- Roughly **9 coarse classes**: `bug, bird, mammal, reptile_amphibian, flower, leaf, fruit_or_seed, mushroom, bark`. (Was 10 before 2026-05-11; `insect` and `spider` were merged into `bug` — see `CHANGELOG.md`.)
 - YOLOv8n class model (~5-10 MB). Latest YOLO version is fine; the version is not the differentiator, the *use* is.
 - Trained on a mix of public datasets from Roboflow Universe with class labels collapsed to the coarse scheme.
 - Runs at 5-30+ fps on a Pi 5 depending on input resolution and whether an accelerator is attached.
@@ -79,7 +79,7 @@ This is the central architectural decision. Everything downstream depends on it.
 
 | Single fine-grained model | Two-stage hybrid |
 |---|---|
-| Discriminates 1000 species at 12-pixel box scale | Discriminates 10 coarse classes at any scale |
+| Discriminates 1000 species at 12-pixel box scale | Discriminates 9 coarse classes at any scale |
 | Confidence collapses in clutter | Confidence stays high in clutter |
 | Has to run a giant model live | Live model is tiny, big model runs only on demand |
 | Single point of failure | Each stage can be improved independently |
@@ -92,12 +92,12 @@ This architecture is also what makes "cheap hardware" viable. The detector is sm
 
 The product fiction we are designing toward:
 
-> A small handheld device with a 4-5" touchscreen. You point it at a flower patch. Live boxes appear with friendly coarse labels: "insect", "flower", "insect", "leaf". You tap the leftmost insect. The screen shows a species card: "Common red soldier beetle. *Rhagonycha fulva*. Often called the bonking beetle for reasons that become clear if you watch them long enough." A back arrow returns to the live view.
+> A small handheld device with a 4-5" touchscreen. You point it at a flower patch. Live boxes appear with friendly coarse labels: "bug", "flower", "bug", "leaf". You tap the leftmost bug. The screen shows a species card: "Common red soldier beetle. *Rhagonycha fulva*. Often called the bonking beetle for reasons that become clear if you watch them long enough." A back arrow returns to the live view.
 
 UX principles, derived from this picture:
 
 1. **Live first, snap second.** Default state is a live viewfinder, not a capture-then-classify flow.
-2. **Coarse labels are friendly, fine labels are precise.** "insect" with confidence is better than five flickering Latin names.
+2. **Coarse labels are friendly, fine labels are precise.** "bug" with confidence is better than five flickering Latin names.
 3. **Calibrated uncertainty is shown.** "I'm not sure" is a feature, not a failure.
 4. **Tactile and toy-like.** Big touch targets, readable type, optional speaker for audio. No swipe gestures borrowed from smartphones.
 5. **Works offline.** The whole point.
@@ -172,7 +172,7 @@ This decision saves an estimated 2-4 weekends.
 
 This is captured in detail in the per-phase docs but worth recording at the top level so the project does not collapse into pure vibe-coding:
 
-1. **Dataset assembly judgment** (Phase 1). Resolving label schema mismatches across source datasets, deciding what counts as `insect` vs `spider`, deciding whether to keep visually ambiguous classes. AI can write merge scripts; AI cannot make these schema decisions for you.
+1. **Dataset assembly judgment** (Phase 1). Resolving label schema mismatches across source datasets, deciding what counts as `bug` vs out-of-scope (mites, worms, snails), deciding whether to keep visually ambiguous classes. AI can write merge scripts; AI cannot make these schema decisions for you.
 2. **Failure-mode diagnosis on real data** (Phase 1). Reading confusion matrices and the worst predictions on your own validation set, and forming a hypothesis for why your model is bad. This is the single most transferable ML skill in the project.
 3. **Hardware bring-up** (Phase 3). Camera ribbon orientation, undervoltage warnings, libcamera config, screen rotation, touch coordinate mapping. Predictable but slow.
 4. **Pi-side latency engineering** (Phase 3). Threading capture and inference, frame dropping, input resolution choice, model export format.
@@ -186,7 +186,7 @@ The cross-cutting rule: **vibe the boilerplate, read every line that touches *yo
 
 We will call the project a success at v1 when all of the following are true:
 
-- Pi 5 boots into a live viewfinder showing labelled boxes for the 10 coarse classes.
+- Pi 5 boots into a live viewfinder showing labelled boxes for the 9 coarse classes.
 - Frame rate is at least 5 fps with smoothed labels (no visible flicker).
 - Tapping a box pulls up a species card within 1 second showing common name, Latin name, confidence, and one-sentence fact.
 - The full pipeline runs in airplane mode (no internet) for the chosen biome pack.
