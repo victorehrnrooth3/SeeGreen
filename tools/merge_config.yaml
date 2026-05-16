@@ -1,0 +1,143 @@
+# SeeGreen Stage 1 dataset merge config.
+#
+# This file is the single source of truth for both `tools/fetch_datasets.py`
+# (downloads from Roboflow) and `tools/merge_datasets.py` (combines into one
+# YOLO dataset). After you fork a dataset on Roboflow Universe:
+#
+#   1. Uncomment the matching `sources:` entry below (or add a new one).
+#   2. Edit the `roboflow:` block to point at YOUR forked workspace +
+#      project + version (the one you generated in your Roboflow workspace).
+#   3. Edit `class_map:` to reflect the dataset's ACTUAL raw class names
+#      (look at <path>/data.yaml after fetching, or the Roboflow page).
+#   4. Run `python tools/fetch_datasets.py` then `python tools/merge_datasets.py`.
+#
+# Rules:
+# - Anything not listed in `class_map` is dropped (this is how you filter
+#   noise classes like `human` or `pet_carrier`).
+# - You CAN map several raw classes to the same target.
+# - You CANNOT map one raw class to several targets.
+# - Source `path` must match where fetch_datasets.py downloaded it.
+
+output_root: data/processed/seegreen_v1
+
+target_classes:
+  - bug
+  - bird
+  - mammal
+  - reptile_amphibian
+  - flower
+  - leaf
+  - fruit_or_seed
+  - mushroom
+  - bark
+
+sources: []
+
+# ---------------------------------------------------------------------------
+# Below are STARTER ENTRIES based on `data/FIRST_PASS_SOURCES.md`. They are
+# commented out because every one of them needs you to:
+#   (a) fork the dataset into your own workspace,
+#   (b) replace `workspace:` with your own workspace slug,
+#   (c) confirm the version number in YOUR workspace (forks usually start at v1),
+#   (d) sanity-check the raw class names against the actual data.yaml.
+# Uncomment a block by removing the leading `#` from `- name:` and following
+# lines, and move it under `sources:` above.
+# ---------------------------------------------------------------------------
+
+ - name: insects_rf100
+   path: data/raw/insects_rf100
+   roboflow:
+     workspace: victors-workspace-4mnkw          # the workspace you forked into
+     project: bug-gnpqz                   # original slug; usually preserved on fork
+     version: 1                                # version in YOUR fork
+     format: yolov8
+   class_map:
+     # All raw classes here are arthropods (insects + one mite), so they all
+     # collapse to the single coarse class `bug`. `red spider` is a crop pest
+     # mite (arachnid); under the merged taxonomy this is no longer a special
+     # case — it maps to `bug` like everything else here.
+     #
+     #
+     #
+     #Lmao deprecated, merged all on roboflow
+     bug: bug
+     
+ - name: amphibians_and_reptiles_rf100
+   path: data/raw/amphibians_and_reptiles_rf100
+   roboflow:
+    workspace: victors-workspace-4mnkw
+    project: amphibians-and-reptiles
+    version: 1
+    format: yolov8
+   class_map:
+    reptile_amphibian: reptile_amphibian
+
+ - name: birds_rf100
+   path: data/raw/birds_rf100
+   roboflow:
+    workspace: victors-workspace-4mnkw
+    project: cub-200-birds-jcv5o
+    version: 1
+    format: yolov8
+   class_map:
+    birds: bird
+
+ - name: leaf_rf100
+   path: data/raw/birds_rf100
+   roboflow:
+    workspace: victors-workspace-4mnkw
+    project: leaf-uqpn1-sct5f
+    version: 1
+    format: yolov8
+   class_map:
+    leaf: leaf
+
+ - name: mushrooms_rf100
+   path: data/raw/mushrooms_rf100
+   roboflow:
+    workspace: victors-workspace-4mnkw
+    project: general-fungia-2109-iftin
+    version: 1
+    format: yolov8
+   class_map:
+    mushroom: mushroom
+
+ - name: flowers_rf100
+   path: data/raw/flowers_rf100
+   roboflow:
+    workspace: victors-workspace-4mnkw
+    project: flower-cq2uc-6ovoa
+    version: 1
+    format: yolov8
+   class_map:
+    flower: flower
+
+ - name: mammals_rf100
+   path: data/raw/mammals_rf100
+   roboflow:
+    workspace: victors-workspace-4mnkw
+    project: mammals-lwqtn
+    version: 1
+    format: yolov8
+   class_map:
+    mammal: mammal
+
+ - name: fruits_rf100
+   path: data/raw/fruits_rf100
+   roboflow:
+    workspace: victors-workspace-4mnkw
+    project: fruit-and-berry
+    version: 1
+    format: yolov8
+   class_map:
+    fruit_or_seed: fruit_or_seed
+
+ - name: bark_rf100
+   path: data/raw/bark_rf100
+   roboflow:
+    workspace: victors-workspace-4mnkw
+    project: bark-detection-xdurt-yhk8a
+    version: 1
+    format: yolov8
+   class_map:
+    bark: bark

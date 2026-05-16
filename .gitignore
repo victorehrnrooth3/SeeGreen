@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Data (large; do not commit). Use /* + an explicit unignore on .gitkeep so
+# the empty directory structure persists in git for new clones.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/cache/
+runs/
+
+# Model weights / exports (downloadable; never commit, anywhere in the tree)
+*.pt
+*.onnx
+*.tflite
+*.ncnn/
+
+# Secrets (.env.example is tracked; real .env is not)
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Notebook checkpoints
+.ipynb_checkpoints/

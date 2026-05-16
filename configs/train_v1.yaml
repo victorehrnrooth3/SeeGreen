@@ -1,0 +1,36 @@
+# YOLOv8 training overrides for SeeGreen Stage 1 v1.
+#
+# Run with:
+#   yolo detect train cfg=configs/train_v1.yaml
+#
+# Or, if your Ultralytics version doesn't pick `cfg=`, pass overrides directly:
+#   yolo detect train model=yolov8n.pt data=data/processed/seegreen_v1/data.yaml \
+#     epochs=80 imgsz=640 batch=16 device=0 project=runs/detect name=seegreen_v1
+
+model: yolov8n.pt
+data: data/processed/seegreen_v1/data.yaml
+epochs: 80
+imgsz: 640
+batch: 16          # On 8 GB VRAM (RTX 3070), 16 fits for yolov8n. Drop to 8 if OOM, especially for yolov8s.
+patience: 20       # early stopping after N epochs of no val improvement
+device: 0          # 0 for first GPU; 'cpu' for CPU; remove the line on Colab
+optimizer: auto
+lr0: 0.01
+cos_lr: true
+close_mosaic: 10   # disable mosaic in the last N epochs to clean up boundary artefacts
+project: runs/detect
+name: seegreen_v1
+seed: 42
+
+# Augmentations: lean for nature. Over-augmenting destroys small objects (insects).
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.4
+degrees: 5
+translate: 0.05
+scale: 0.4
+shear: 0.0
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.0
+copy_paste: 0.0
